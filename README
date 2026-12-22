@@ -1,0 +1,75 @@
+# OOP with Java Micro Project — Problem 44
+## Shapes with `equals()` and `toString()`
+
+### Student details
+- Name: Akshata Nyamagoud
+- USN: 2BL25CS014
+- Course: OOP with Java (1BCS302)
+- Problem number: 44
+- GitHub ID: **Add your GitHub username**
+- Team members: **Add each member's name, USN, and GitHub ID if applicable**
+
+## Problem statement
+Create a shape hierarchy in which each shape class overrides `equals()` and `toString()` from `Object`. Two shapes are equal only if they are of the same concrete type and have the same dimensions. Sort an array of shapes by area and print the shapes.
+
+## OOP concepts demonstrated
+- **Class and object:** Shape, Circle, Rectangle, Triangle, and their objects.
+- **Abstraction:** Shape is an abstract class and declares `area()`.
+- **Inheritance:** Circle, Rectangle, and Triangle extend Shape.
+- **Encapsulation:** Dimensions are stored in private fields.
+- **Polymorphism:** A Shape array stores different child-class objects.
+- **Method overriding:** Concrete shapes override `equals()`, `hashCode()`, and `toString()`.
+- **Sorting:** `Arrays.sort()` with `Comparator.comparingDouble()` sorts by area.
+
+## Concepts-to-file mapping
+| Concept / responsibility | File | Where demonstrated |
+|---|---|---|
+| Abstract parent class | `src/Main.java` | `Shape` |
+| Circle area and equality | `src/Main.java` | `Circle` |
+| Rectangle area and equality | `src/Main.java` | `Rectangle` |
+| Triangle area and equality | `src/Main.java` | `Triangle` |
+| Object creation and sorting | `src/Main.java` | `Main.main()` |
+| Console output | `output/console_output.txt` | Captured run output |
+
+## Area formulas
+- Circle: π × radius²
+- Rectangle: length × width
+- Triangle: ½ × base × perpendicular height
+
+## Equality rule
+The program compares concrete class type and dimensions. A 2 × 6 rectangle and a 3 × 4 rectangle are not equal even though both have area 12. A circle and rectangle are never equal.
+
+## Requirements
+A Java Development Kit (JDK) must be installed.
+
+## Compile and run
+Open a terminal in the repository root and run:
+
+```bash
+javac -d out src/Main.java
+java -cp out Main
+```
+
+## Sample output
+See [`output/console_output.txt`](output/console_output.txt) or [`output/console_output.png`](output/console_output.png).
+
+## Test cases
+1. Circle(5) compared with Circle(5): `true`.
+2. Circle(5) compared with Circle(4): `false`.
+3. Circle(5) compared with Rectangle(5, 5): `false`.
+4. Shapes are displayed in ascending order of area.
+5. Different shapes with equal areas are both retained.
+
+## Repository structure
+```text
+oopj-microproject-07/
+├── README.md
+├── src/
+│   └── Main.java
+├── output/
+│   ├── console_output.txt
+│   └── console_output.png
+├── report/
+│   └── Micro_Project_Report.pdf
+└── .gitignore
+```
